@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus Lab 聚焦設計 — 品牌視覺設計工作室</title>
+<meta name="description" content="透過設計思維釐清品牌痛點與視覺邏輯。從單點視覺到品牌系統，讓每一個畫素都解決商業問題。">
+<meta property="og:title" content="Focus Lab 聚焦設計">
+<meta property="og:description" content="不只是美感，是幫你的品牌對焦。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --fl-bg:#FAFAF8;--fl-fg:#1A1A18;--fl-muted:#8A897F;--fl-accent:#2D5BFF;
+  --fl-card:#FFFFFF;--fl-border:rgba(0,0,0,0.08);--fl-highlight:#E8F0FF;
+  --fl-mono:'DM Mono',monospace;--fl-sans:'Noto Sans TC',system-ui,sans-serif;
+}
+@media(prefers-color-scheme:dark){
+  :root{--fl-bg:#141413;--fl-fg:#E8E7E0;--fl-muted:#7A796F;--fl-accent:#5B8AFF;
+  --fl-card:#1C1C1A;--fl-border:rgba(255,255,255,0.08);--fl-highlight:rgba(45,91,255,0.12)}
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fl-sans);color:var(--fl-fg);background:var(--fl-bg);line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto;padding:0 24px}
+/* ── Nav ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(250,250,248,0.85);border-bottom:0.5px solid var(--fl-border)}
+@media(prefers-color-scheme:dark){.nav{background:rgba(20,20,19,0.85)}}
+.nav-inner{max-width:640px;margin:0 auto;padding:12px 24px;display:flex;justify-content:space-between;align-items:center}
+.nav-logo{font-family:var(--fl-mono);font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--fl-fg);text-decoration:none;display:flex;align-items:center;gap:6px}
+.nav-logo-dot{width:5px;height:5px;border-radius:50%;background:var(--fl-accent)}
+.nav-links{display:flex;gap:20px}
+.nav-links a{font-family:var(--fl-mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--fl-muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--fl-accent)}
+/* ── Hero ── */
+.hero{padding:7rem 0 3rem;animation:fadeUp .8s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero-label{font-family:var(--fl-mono);font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--fl-muted);margin-bottom:1.5rem;display:flex;align-items:center;gap:8px}
+.hero-label .dot{width:6px;height:6px;border-radius:50%;background:var(--fl-accent);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-size:32px;font-weight:700;line-height:1.35;margin-bottom:1.25rem;letter-spacing:-0.5px}
+.hero h1 em{font-style:normal;color:var(--fl-accent)}
+.hero p{font-size:14px;color:var(--fl-muted);max-width:460px;line-height:1.9}
+.hero-cta{margin-top:2rem;display:flex;gap:10px}
+.hero-cta a{font-family:var(--fl-mono);font-size:11px;letter-spacing:0.5px;padding:10px 24px;border-radius:8px;text-decoration:none;transition:all .2s}
+.btn-primary{background:var(--fl-accent);color:#fff;border:none}
+.btn-primary:hover{opacity:.85}
+.btn-ghost{border:0.5px solid var(--fl-border);color:var(--fl-fg);background:transparent}
+.btn-ghost:hover{border-color:var(--fl-accent);color:var(--fl-accent)}
+/* ── Divider ── */
+.divider{height:0.5px;background:var(--fl-border)}
+/* ── Section ── */
+.section{padding:2.5rem 0}
+.section-label{font-family:var(--fl-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--fl-muted);margin-bottom:1.25rem}
+/* ── Service cards ── */
+.cards{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--fl-card);border:0.5px solid var(--fl-border);border-radius:12px;padding:1.25rem 1.5rem;position:relative;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--fl-accent);transform:translateY(-2px)}
+.card-tag{display:inline-block;font-family:var(--fl-mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:4px;margin-bottom:10px}
+.tag-a{background:var(--fl-highlight);color:var(--fl-accent)}
+.tag-b{background:rgba(29,158,117,0.1);color:#1D9E75}
+@media(prefers-color-scheme:dark){.tag-b{background:rgba(29,158,117,0.15);color:#5DCAA5}}
+.tag-c{background:rgba(211,83,126,0.1);color:#D4537E}
+@media(prefers-color-scheme:dark){.tag-c{background:rgba(211,83,126,0.15);color:#ED93B1}}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.card-title{font-size:15px;font-weight:500}
+.card-price{font-family:var(--fl-mono);font-size:12px;color:var(--fl-accent);white-space:nowrap;margin-left:12px}
+.card-desc{font-size:13px;color:var(--fl-muted);line-height:1.8}
+.card-items{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.card-items span{font-size:11px;color:var(--fl-muted);padding:2px 8px;border:0.5px solid var(--fl-border);border-radius:4px}
+/* ── About ── */
+.about{display:flex;gap:20px;align-items:flex-start}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--fl-accent);display:flex;align-items:center;justify-content:center;font-family:var(--fl-mono);color:#fff;font-size:14px;font-weight:500;flex-shrink:0}
+.about-text h3{font-size:15px;font-weight:500;margin-bottom:6px}
+.about-text p{font-size:13px;color:var(--fl-muted);line-height:1.9}
+.skill-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.skill-tags span{font-family:var(--fl-mono);font-size:10px;letter-spacing:0.5px;padding:4px 12px;border:0.5px solid var(--fl-border);border-radius:20px;color:var(--fl-muted);transition:border-color .2s}
+.skill-tags span:hover{border-color:var(--fl-accent);color:var(--fl-accent)}
+/* ── Portfolio ── */
+.portfolio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.portfolio-item{aspect-ratio:1;border-radius:10px;background:var(--fl-card);border:0.5px solid var(--fl-border);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:var(--fl-muted);text-align:center;padding:16px;transition:transform .2s,border-color .2s;cursor:pointer;gap:4px}
+.portfolio-item:hover{transform:scale(1.03);border-color:var(--fl-accent)}
+.portfolio-item .p-label{font-family:var(--fl-mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--fl-accent)}
+.portfolio-item .p-title{font-size:13px;font-weight:500;color:var(--fl-fg)}
+/* ── Process ── */
+.process-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:step}
+.step{text-align:center;padding:1rem;position:relative}
+.step::before{counter-increment:step;content:counter(step,decimal-leading-zero);font-family:var(--fl-mono);font-size:28px;font-weight:500;color:var(--fl-border);display:block;margin-bottom:8px}
+@media(prefers-color-scheme:dark){.step::before{color:rgba(255,255,255,0.12)}}
+.step h4{font-size:13px;font-weight:500;margin-bottom:4px}
+.step p{font-size:11px;color:var(--fl-muted);line-height:1.6}
+/* ── Contact ── */
+.contact{text-align:center;padding:2.5rem 0 2rem}
+.contact p{font-size:14px;color:var(--fl-muted);margin-bottom:1.25rem}
+.contact-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.contact-links a{font-family:var(--fl-mono);font-size:11px;letter-spacing:0.5px;padding:10px 24px;border:0.5px solid var(--fl-border);border-radius:8px;color:var(--fl-fg);text-decoration:none;transition:all .2s}
+.contact-links a:hover{border-color:var(--fl-accent);color:var(--fl-accent)}
+/* ── Footer ── */
+.footer{text-align:center;padding:1.5rem 0 3rem;font-family:var(--fl-mono);font-size:10px;color:var(--fl-muted);letter-spacing:1px}
+/* ── Mobile ── */
+@media(max-width:480px){
+  .hero h1{font-size:26px}
+  .portfolio{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .process-steps{grid-template-columns:1fr;gap:0}
+  .nav-links{gap:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo"><span class="nav-logo-dot"></span>Focus Lab</a>
+    <div class="nav-links">
+      <a href="#services">服務</a>
+      <a href="#about">關於</a>
+      <a href="#work">作品</a>
+      <a href="#contact">聯絡</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-label"><span class="dot"></span>Focus Lab / 聚焦設計</div>
+    <h1>不只是美感，<br>是幫你的品牌<em>對焦</em>。</h1>
+    <p>透過「對焦」釐清品牌痛點與視覺邏輯。從一張海報到完整品牌系統，讓每一個設計決策都在解決商業問題。</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">開始合作</a>
+      <a href="#services" class="btn-ghost">了解方案</a>
+    </div>
+  </section>
+  <div class="divider"></div>
+
+  <!-- Services -->
+  <section class="section" id="services">
+    <div class="section-label">Services — 服務方案</div>
+    <div class="cards">
+      <div class="card">
+        <span class="card-tag tag-a">A la carte</span>
+        <div class="card-head">
+          <div class="card-title">單點視覺委託</div>
+          <div class="card-price">NT$ 3,500↑</div>
+        </div>
+        <div class="card-desc">快速執行，解決單一視覺需求。靈活度高，按件計酬，即時交付。</div>
+        <div class="card-items">
+          <span>海報</span><span>易拉展</span><span>傳單</span><span>社群 Banner</span><span>印刷發包</span>
+        </div>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-b">Standard</span>
+        <div class="card-head">
+          <div class="card-title">基礎視覺快取包</div>
+          <div class="card-price">NT$ 30,000↑</div>
+        </div>
+        <div class="card-desc">建立專業門面，適合新品牌快速開局。流程標準化，高 CP 值。</div>
+        <div class="card-items">
+          <span>Logo（2 選 1）</span><span>標準色</span><span>字體建議</span><span>社群啟動模板</span>
+        </div>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-c">Strategy</span>
+        <div class="card-head">
+          <div class="card-title">品牌陪跑顧問</div>
+          <div class="card-price">月費制 / 高階專案</div>
+        </div>
+        <div class="card-desc">深度合作，擔任你的外聘設計主管。確保設計與產品、品牌策略同步成長。</div>
+        <div class="card-items">
+          <span>品牌健檢</span><span>市場對焦</span><span>月度會議</span><span>VI 系統</span><span>UI 諮詢</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="divider"></div>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="section-label">About — 關於我</div>
+    <div class="about">
+      <div class="avatar">FL</div>
+      <div class="about-text">
+        <h3>聚焦設計 / Focus Lab</h3>
+        <p>台科大設計系畢業，4 年以上業界經驗。曾參與 SaaS 產品設計與大廠專案，擅長從商業需求反推設計策略，讓視覺成為品牌成長的槓桿。</p>
+        <div class="skill-tags">
+          <span>SaaS 產品設計</span>
+          <span>Design System</span>
+          <span>UI / UX</span>
+          <span>Brand Identity</span>
+          <span>Print Design</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="divider"></div>
+
+  <!-- Process -->
+  <section class="section">
+    <div class="section-label">Process — 合作流程</div>
+    <div class="process-steps">
+      <div class="step">
+        <h4>對焦需求</h4>
+        <p>釐清目標與痛點，確認方向</p>
+      </div>
+      <div class="step">
+        <h4>設計執行</h4>
+        <p>提案、修正、精修到位</p>
+      </div>
+      <div class="step">
+        <h4>交付上線</h4>
+        <p>完稿交件，持續支援</p>
+      </div>
+    </div>
+  </section>
+  <div class="divider"></div>
+
+  <!-- Portfolio -->
+  <section class="section" id="work">
+    <div class="section-label">Selected work — 精選作品</div>
+    <div class="portfolio">
+      <div class="portfolio-item">
+        <span class="p-label">UI</span>
+        <span class="p-title">SaaS Dashboard</span>
+      </div>
+      <div class="portfolio-item">
+        <span class="p-label">Brand</span>
+        <span class="p-title">品牌識別</span>
+      </div>
+      <div class="portfolio-item">
+        <span class="p-label">Print</span>
+        <span class="p-title">活動海報</span>
+      </div>
+      <div class="portfolio-item">
+        <span class="p-label">System</span>
+        <span class="p-title">Design System</span>
+      </div>
+      <div class="portfolio-item">
+        <span class="p-label">Social</span>
+        <span class="p-title">社群模板</span>
+      </div>
+      <div class="portfolio-item">
+        <span class="p-label">Product</span>
+        <span class="p-title">產品介面</span>
+      </div>
+    </div>
+  </section>
+  <div class="divider"></div>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="section-label">Contact — 聯絡</div>
+    <p>有品牌需求或想法？隨時聊聊。</p>
+    <div class="contact-links">
+      <a href="mailto:your@email.com">Email</a>
+      <a href="https://instagram.com/focus_lab_design" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://threads.net/@focus_lab_design" target="_blank" rel="noopener">Threads</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+  <footer class="footer">© 2026 Focus Lab / 聚焦設計</footer>
+
+</div>
+</body>
+</html>
