@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus Lab 聚焦設計 — 品牌視覺設計工作室</title>
+<meta name="description" content="透過設計思維釐清品牌痛點與視覺邏輯。從單點視覺到品牌系統，讓每一個畫素都解決商業問題。">
+<meta property="og:title" content="Focus Lab 聚焦設計">
+<meta property="og:description" content="不只是美感，是幫你的品牌對焦。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Lato:wght@300;400;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --fl-bg:#FFFFFF;--fl-fg:#111111;--fl-muted:#888888;--fl-accent:#111111;
+  --fl-card:#F6F6F6;--fl-border:rgba(0,0,0,0.1);--fl-highlight:#EBEBEB;
+  --fl-mono:'Lato',sans-serif;--fl-sans:'Lato','Noto Sans TC',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:var(--fl-sans);color:var(--fl-fg);background:var(--fl-bg);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1280px;margin:0 auto;padding:0 48px}
+/* ── Nav ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(255,255,255,0.9);border-bottom:0.5px solid var(--fl-border)}
+
+.nav-inner{max-width:1280px;margin:0 auto;padding:12px 48px;display:flex;justify-content:space-between;align-items:center}
+.nav-logo{font-family:var(--fl-mono);font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--fl-fg);text-decoration:none;display:flex;align-items:center;gap:6px}
+.nav-logo-dot{width:5px;height:5px;border-radius:50%;background:var(--fl-accent)}
+.nav-links{display:flex;gap:20px}
+.nav-links a{font-family:var(--fl-mono);font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--fl-muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--fl-accent)}
+/* ── Hero bg ── */
+.hero-bg{position:relative;overflow:hidden;background:url('images/image-1.jpg') center 40%/cover no-repeat}
+/* ── Hero ── */
+.hero{padding:9rem 0 5rem;animation:fadeUp .8s ease both;position:relative}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero-label{font-family:var(--fl-mono);font-size:13px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:1.5rem;display:flex;align-items:center;gap:8px}
+.hero-label .dot{width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-size:32px;font-weight:700;line-height:1.35;margin-bottom:1.25rem;letter-spacing:-0.5px;color:#fff}
+.hero h1 em{font-style:normal;color:#fff}
+.hero p{font-size:16px;color:rgba(255,255,255,0.7);max-width:460px;line-height:1.9}
+.hero-cta{margin-top:2rem;display:flex;gap:10px}
+.hero-cta a{font-family:var(--fl-mono);font-size:13px;letter-spacing:0.5px;padding:10px 24px;border-radius:8px;text-decoration:none;transition:all .2s}
+.btn-primary{background:#fff;color:#111;border:none}
+.btn-primary:hover{opacity:.85}
+.btn-ghost{border:0.5px solid rgba(255,255,255,0.3);color:#fff;background:transparent}
+.btn-ghost:hover{border-color:#fff;color:#fff}
+/* ── Divider ── */
+.divider{height:0.5px;background:var(--fl-border)}
+/* ── Section ── */
+.section{padding:4rem 0}
+.section-label{font-family:var(--fl-mono);font-size:18px;letter-spacing:2px;text-transform:uppercase;color:var(--fl-muted);margin-bottom:1.25rem}
+.section--tall{padding:4rem 0}
+/* ── Service cards ── */
+.cards{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--fl-card);border:0.5px solid var(--fl-border);border-radius:12px;padding:1.25rem 1.5rem;position:relative;transition:border-color .3s,transform .2s,box-shadow .3s;cursor:pointer}
+.card:hover{border-color:var(--fl-accent);transform:translateY(-2px)}
+.card.open{border-color:var(--fl-accent);transform:none;box-shadow:inset 0 2px 8px rgba(0,0,0,0.04)}
+.card-toggle{position:absolute;top:1.25rem;right:1.5rem;width:24px;height:24px;display:flex;align-items:center;justify-content:center;transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.card.open .card-toggle{transform:rotate(180deg)}
+.card-toggle svg{width:16px;height:16px;stroke:var(--fl-muted);stroke-width:1.5;fill:none}
+.card-tag{display:inline-block;font-family:var(--fl-mono);font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:4px;margin-bottom:10px}
+.tag-a{background:var(--fl-highlight);color:var(--fl-accent)}
+.tag-b{background:#E8E8E8;color:#444444}
+.tag-c{background:#333333;color:#FFFFFF}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;padding-right:32px}
+.card-title{font-size:15px;font-weight:500}
+.card-price{font-family:var(--fl-mono);font-size:14px;color:var(--fl-accent);white-space:nowrap;margin-left:12px}
+.card-desc{font-size:15px;color:var(--fl-muted);line-height:1.8}
+.card-items{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.card-items span{font-size:13px;color:var(--fl-muted);padding:2px 8px;border:0.5px solid var(--fl-border);border-radius:4px}
+/* ── Accordion detail ── */
+.card-detail{overflow:hidden;max-height:0;opacity:0;transition:max-height .5s cubic-bezier(.4,0,.2,1),opacity .4s ease,margin .4s ease;margin-top:0}
+.card.open .card-detail{opacity:1;margin-top:16px}
+.card-detail-inner{background:rgba(0,0,0,0.02);border-radius:8px;padding:1.25rem 1.5rem;border:0.5px solid var(--fl-border)}
+/* ── Price table (A La Carte) ── */
+.price-table{width:100%;border-collapse:collapse}
+.price-table thead th{font-family:var(--fl-mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--fl-muted);text-align:left;padding:8px 10px 12px;border-bottom:1px solid var(--fl-border);font-weight:500}
+.price-table tbody tr{transition:background .15s}
+.price-table tbody tr:hover{background:rgba(0,0,0,0.02)}
+.price-table td{font-size:14px;padding:10px;border-bottom:0.5px solid var(--fl-border);vertical-align:top;line-height:1.6}
+.price-table td:first-child{font-weight:500;white-space:nowrap;color:var(--fl-fg)}
+.price-table td:nth-child(2){color:var(--fl-muted)}
+.price-table td:nth-child(3){font-family:var(--fl-mono);font-size:13px;color:var(--fl-muted);white-space:nowrap;text-align:center}
+.price-table td:last-child{font-family:var(--fl-mono);font-size:13px;font-weight:500;white-space:nowrap;text-align:right}
+.price-table tbody tr:last-child td{border-bottom:none}
+.price-table--simple td:last-child{font-family:var(--fl-mono);font-size:14px;font-weight:500;white-space:nowrap;text-align:right}
+.price-table--simple td:first-child{font-weight:500;color:var(--fl-fg)}
+.price-table--simple td:nth-child(2){color:var(--fl-fg)}
+.price-table-note td{font-size:13px!important;color:var(--fl-muted)!important;font-weight:400!important;padding-top:16px!important;font-family:var(--fl-sans)!important;text-align:left!important}
+/* ── Detail list (Standard & Strategy) ── */
+.detail-list{list-style:none;display:flex;flex-direction:column;gap:16px}
+.detail-list li{padding-left:0}
+.detail-list .dl-title{font-size:14px;font-weight:500;color:var(--fl-fg);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.detail-list .dl-title::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--fl-accent);flex-shrink:0}
+.detail-list .dl-desc{font-size:14px;color:var(--fl-muted);line-height:1.8;padding-left:12px}
+.detail-footer{margin-top:16px;padding-top:12px;border-top:0.5px solid var(--fl-border);font-family:var(--fl-mono);font-size:13px;color:var(--fl-muted);display:flex;justify-content:space-between;align-items:center}
+.detail-footer strong{color:var(--fl-fg);font-weight:500}
+/* ── Mobile: table -> list ── */
+@media(max-width:600px){
+  .price-table,.price-table thead,.price-table tbody,.price-table th,.price-table td,.price-table tr{display:block}
+  .price-table thead{display:none}
+  .price-table tbody tr{padding:12px 0;border-bottom:0.5px solid var(--fl-border)}
+  .price-table tbody tr:last-child{border-bottom:none}
+  .price-table td{padding:2px 0;border-bottom:none;white-space:normal!important;text-align:left!important}
+  .price-table td:first-child{font-size:14px;font-weight:500;margin-bottom:4px}
+  .price-table td:nth-child(2){font-size:13px}
+  .price-table td:nth-child(3),.price-table td:last-child{display:inline;font-size:13px}
+  .price-table td:nth-child(3)::after{content:' · '}
+}
+/* ── Promise ── */
+.promise{padding:4rem 0}
+.promise-inner{display:flex;flex-direction:column;gap:20px}
+.promise h2{font-size:22px;font-weight:700;letter-spacing:-0.3px;line-height:1.4}
+.promise-list{display:flex;flex-direction:column;gap:16px;counter-reset:promise}
+.promise-item{display:flex;gap:16px;align-items:flex-start}
+.promise-num{font-family:var(--fl-mono);font-size:13px;font-weight:500;color:var(--fl-accent);flex-shrink:0;width:28px;height:24px;display:flex;align-items:center;justify-content:center;background:var(--fl-highlight);border-radius:6px;margin-top:2px}
+.promise-text{font-size:15px;line-height:1.9;color:var(--fl-fg);display:flex;flex-direction:column;gap:4px}
+.promise-text strong{font-weight:500;font-size:15px;line-height:1.6}
+.promise-text span{color:var(--fl-muted);font-size:14px;line-height:1.8}
+/* ── About ── */
+.about{display:flex;gap:24px;align-items:flex-start;padding:2rem 0}
+.avatar{width:80px;height:80px;border-radius:50%;object-fit:cover;object-position:center 20%;flex-shrink:0}
+.about-text h3{font-size:15px;font-weight:500;margin-bottom:6px}
+.about-text p{font-size:15px;color:var(--fl-muted);line-height:1.9}
+.skill-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.skill-tags span{font-family:var(--fl-mono);font-size:12px;letter-spacing:0.5px;padding:4px 12px;border:0.5px solid var(--fl-border);border-radius:20px;color:var(--fl-muted);transition:border-color .2s}
+.skill-tags span:hover{border-color:var(--fl-accent);color:var(--fl-accent)}
+/* ── Portfolio ── */
+.portfolio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.portfolio-item{aspect-ratio:4/3;border-radius:10px;background:var(--fl-card);border:0.5px solid var(--fl-border);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;color:var(--fl-muted);text-align:center;padding:16px;transition:transform .2s,border-color .2s;cursor:pointer;gap:4px;position:relative;overflow:hidden}
+.portfolio-item:hover{transform:scale(1.03);border-color:var(--fl-accent)}
+/* 隱藏卡片本身的文字 */
+.portfolio-item>.p-label,.portfolio-item>.p-title{display:none}
+/* 黑色遮罩（預設隱藏） */
+.portfolio-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.72);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:0;transition:opacity .3s ease;border-radius:10px;padding:16px}
+.portfolio-overlay .p-label{font-family:var(--fl-mono);font-size:12px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.7)}
+.portfolio-overlay .p-title{font-size:15px;font-weight:500;color:#fff}
+/* Hover 時遮罩出現 */
+.portfolio-item:hover .portfolio-overlay{opacity:1}
+/* 更多作品按鈕 */
+.portfolio-more{text-align:center;margin-top:20px}
+.portfolio-more a{font-family:var(--fl-mono);font-size:13px;letter-spacing:0.5px;padding:10px 32px;border:0.5px solid var(--fl-border);border-radius:8px;color:var(--fl-fg);text-decoration:none;transition:all .2s;display:inline-block}
+.portfolio-more a:hover{border-color:var(--fl-accent);color:var(--fl-accent)}
+/* 手機版：點擊切換 */
+@media(max-width:480px){
+  .portfolio-item:hover .portfolio-overlay{opacity:0}
+  .portfolio-item.active .portfolio-overlay{opacity:1}
+}
+/* ── Process ── */
+.process-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:step}
+.step{text-align:center;padding:2.5rem 1rem;position:relative}
+.step::before{counter-increment:step;content:counter(step,decimal-leading-zero);font-family:var(--fl-mono);font-size:36px;font-weight:500;color:var(--fl-border);display:block;margin-bottom:12px}
+
+.step h4{font-size:17px;font-weight:500;margin-bottom:6px}
+.step p{font-size:15px;color:var(--fl-muted);line-height:1.7}
+/* ── Contact + Footer bg ── */
+.contact-footer-bg{background:#333333}
+.contact{text-align:center;padding:4rem 0 3rem}
+.contact .section-label{color:rgba(255,255,255,0.5)}
+.contact p{font-size:16px;color:rgba(255,255,255,0.7);margin-bottom:1.25rem}
+.contact-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.contact-links a{font-family:var(--fl-mono);font-size:13px;letter-spacing:0.5px;padding:10px 24px;border:0.5px solid rgba(255,255,255,0.25);border-radius:8px;color:#fff;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.contact-links a:hover{border-color:#fff;color:#fff}
+/* ── Footer ── */
+.footer{text-align:center;padding:1.5rem 0 3rem;font-family:var(--fl-mono);font-size:12px;color:rgba(255,255,255,0.4);letter-spacing:1px}
+/* ── Mobile ── */
+@media(max-width:480px){
+  .wrap{padding:0 16px}
+  .nav-inner{padding:12px 16px}
+  .hero h1{font-size:26px}
+  .portfolio{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .process-steps{grid-template-columns:1fr;gap:0}
+  .nav-links{display:none}
+  .card-head{flex-direction:column;gap:4px;padding-right:32px}
+  .card-price{margin-left:0;white-space:normal}
+  .card{padding:1rem;overflow:hidden}
+  .card-detail-inner{padding:1rem;overflow:hidden}
+  .price-table td{word-break:break-word}
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo"><span class="nav-logo-dot"></span>FOCUS LAB 聚焦設計</a>
+    <div class="nav-links">
+      <a href="#services">服務</a>
+      <a href="#about">關於</a>
+      <a href="#work">作品</a>
+      <a href="#contact">聯絡</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hero-bg">
+<div class="wrap">
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>不只在意美感，<br>是陪你一起策劃品牌的設計顧問：）</h1>
+    <p>透過「對焦」釐清品牌痛點與視覺邏輯！從一張海報到完整品牌系統，陪您一起用設計決策解決商業問題。</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">立即聊聊</a>
+      <a href="#services" class="btn-ghost">了解方案</a>
+    </div>
+  </section>
+</div>
+</div>
+
+<div class="wrap">
+  <div class="divider"></div>
+
+  <!-- Promise -->
+  <section class="promise">
+    <div class="promise-inner">
+      <h2>我是陪著品牌成長的設計夥伴</h2>
+      <div class="promise-list">
+        <div class="promise-item">
+          <span class="promise-num">01</span>
+          <div class="promise-text"><strong>諮詢設計都歡迎！</strong><span>歡迎隨時來信聊聊，幫你釐清需求、理清方向。</span></div>
+        </div>
+        <div class="promise-item">
+          <span class="promise-num">02</span>
+          <div class="promise-text"><strong>預算透明、彈性可議</strong><span>歡迎參考標示的服務價格，有任何預算限制都能討論，一起找到最適合的方案。</span></div>
+        </div>
+        <div class="promise-item">
+          <span class="promise-num">03</span>
+          <div class="promise-text"><strong>討厭被設計師兇？我也一樣</strong><span>快速回覆、耐心討論，合作過程舒服最重要。</span></div>
+        </div>
+        <div class="promise-item">
+          <span class="promise-num">04</span>
+          <div class="promise-text"><strong>你想得到的設計服務都能承接</strong><span>視覺、印刷發包、影片、網站、包裝——說出來就對了。</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="divider"></div>
+
+  <!-- Portfolio -->
+  <section class="section" id="work">
+    <div class="section-label">Selected work — 精選作品</div>
+    <div class="portfolio">
+      <div class="portfolio-item" style="background:url('images/image-5.png') center/cover no-repeat;">
+        <span class="p-label">UIUX</span>
+        <span class="p-title">SaaS 產品介面</span>
+        <div class="portfolio-overlay">
+          <span class="p-label">UIUX</span>
+          <span class="p-title">SaaS 產品介面</span>
+        </div>
+      </div>
+      <div class="portfolio-item" style="background:url('images/image-2.jpg') center/cover no-repeat;">
+        <span class="p-label">Web</span>
+        <span class="p-title">網頁設計</span>
+        <div class="portfolio-overlay">
+          <span class="p-label">Web</span>
+          <span class="p-title">網頁設計</span>
+        </div>
+      </div>
+      <div class="portfolio-item" style="background:url('images/image-4.png') center/cover no-repeat;">
+        <span class="p-label">Illustration</span>
+        <span class="p-title">插畫設計</span>
+        <div class="portfolio-overlay">
+          <span class="p-label">Illustration</span>
+          <span class="p-title">插畫設計</span>
+        </div>
+      </div>
+      <div class="portfolio-item" style="background:url('images/image-6.png') center/cover no-repeat;">
+        <span class="p-label">Brand</span>
+        <span class="p-title">品牌識別</span>
+        <div class="portfolio-overlay">
+          <span class="p-label">Brand</span>
+          <span class="p-title">品牌識別</span>
+        </div>
+      </div>
+      <div class="portfolio-item" style="background:url('images/image-9.png') center/cover no-repeat;">
+        <span class="p-label">Brand</span>
+        <span class="p-title">品牌視覺</span>
+        <div class="portfolio-overlay">
+          <span class="p-label">Brand</span>
+          <span class="p-title">品牌視覺</span>
+        </div>
+      </div>
+      <div class="portfolio-item" style="background:url('images/image-10.png') center/cover no-repeat;">
+        <span class="p-label">Social</span>
+        <span class="p-title">社群貼文</span>
+        <div class="portfolio-overlay">
+          <span class="p-label">Social</span>
+          <span class="p-title">社群貼文</span>
+        </div>
+      </div>
+      <div class="portfolio-item" style="background:url('images/image-12.png') center/cover no-repeat;">
+        <span class="p-label">Flyer</span>
+        <span class="p-title">文宣傳單</span>
+        <div class="portfolio-overlay">
+          <span class="p-label">Flyer</span>
+          <span class="p-title">文宣傳單</span>
+        </div>
+      </div>
+      <div class="portfolio-item" style="background:url('images/image-13.png') center/cover no-repeat;">
+        <span class="p-label">Event</span>
+        <span class="p-title">活動識別</span>
+        <div class="portfolio-overlay">
+          <span class="p-label">Event</span>
+          <span class="p-title">活動識別</span>
+        </div>
+      </div>
+      <div class="portfolio-item" style="background:url('images/image-11.png') center/cover no-repeat;">
+        <span class="p-label">Event</span>
+        <span class="p-title">活動識別</span>
+        <div class="portfolio-overlay">
+          <span class="p-label">Event</span>
+          <span class="p-title">活動識別</span>
+        </div>
+      </div>
+      <div class="portfolio-item" style="background:url('images/image-7.png') center/cover no-repeat;">
+        <span class="p-label">Packaging</span>
+        <span class="p-title">包裝設計</span>
+        <div class="portfolio-overlay">
+          <span class="p-label">Packaging</span>
+          <span class="p-title">包裝設計</span>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-more"><a href="https://michelle2000723.myportfolio.com/" target="_blank" rel="noopener">更多作品</a></div>
+  </section>
+  <div class="divider"></div>
+
+  <!-- Services -->
+  <section class="section" id="services">
+    <div class="section-label">Services — 服務方案</div>
+    <div class="cards">
+      <!-- Card 1: 單項設計委託 -->
+      <div class="card" onclick="toggleCard(this)">
+        <div class="card-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+        <span class="card-tag tag-a">A la carte</span>
+        <div class="card-head">
+          <div class="card-title">單項設計委託</div>
+          <div class="card-price">NT$ 500↑</div>
+        </div>
+        <div class="card-desc">可以依照您的預算量身定做設計方案！不要害羞，可以直接聯絡我，保證能找到適合您的服務：）</div>
+        <div class="card-detail">
+          <div class="card-detail-inner">
+            <table class="price-table price-table--simple">
+              <thead><tr><th>項目</th><th>參考報價</th></tr></thead>
+              <tbody>
+                <tr><td>平面海報設計</td><td>NT$ 2,500 - 5,000</td></tr>
+                <tr><td>活動易拉展</td><td>NT$ 2,500 UP</td></tr>
+                <tr><td>三折頁 / 傳單</td><td>NT$ 1,000 UP</td></tr>
+                <tr><td>社群貼文模板</td><td>NT$ 3,000 UP</td></tr>
+                <tr><td>專業名片設計</td><td>NT$ 4,000</td></tr>
+                <tr><td>Logo 建立</td><td>NT$ 5,000 UP</td></tr>
+                <tr><td>LINE 圖文選單</td><td>NT$ 500 UP</td></tr>
+                <tr><td>簡報模板設計</td><td>NT$ 2,500 UP</td></tr>
+                <tr><td>網頁設計</td><td>NT$ 15,000 UP</td></tr>
+                <tr><td>Landing Page</td><td>NT$ 3,000 UP</td></tr>
+                <tr><td>短影片剪輯</td><td>NT$ 2,500 UP</td></tr>
+                <tr class="price-table-note"><td colspan="2">其他需求可以來信討論，依照您的預算量身定制！</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: 陪你建立品牌視覺的顧問 -->
+      <div class="card" onclick="toggleCard(this)">
+        <div class="card-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+        <span class="card-tag tag-b">Standard</span>
+        <div class="card-head">
+          <div class="card-title">陪你建立品牌視覺的顧問</div>
+          <div class="card-price">NT$ 20,000 - 55,000↑</div>
+        </div>
+        <div class="card-desc">適合初期創業，需要建立設計策略、打造品牌形象的你！</div>
+        <div class="card-detail">
+          <div class="card-detail-inner">
+            <ul class="detail-list">
+              <li>
+                <div class="dl-title">品牌對焦會議</div>
+                <div class="dl-desc">深度訪談釐清品牌核心價值，定義視覺關鍵字作為設計基調。</div>
+              </li>
+              <li>
+                <div class="dl-title">Logo 設計系統</div>
+                <div class="dl-desc">提供 2 款概念提案，選定後進行標準字、標誌比例規劃。</div>
+              </li>
+              <li>
+                <div class="dl-title">建立品牌視覺規範（VI）</div>
+                <div class="dl-desc">制定標準色（CMYK/RGB）與建議字體體系，確保品牌延展性。</div>
+              </li>
+              <li>
+                <div class="dl-title">社群啟動資產包</div>
+                <div class="dl-desc">包含 FB/IG 頭像、社群形象、及 3 款社群貼文版型。</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: 品牌陪跑顧問 -->
+      <div class="card" onclick="toggleCard(this)">
+        <div class="card-toggle"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+        <span class="card-tag tag-c">Strategy</span>
+        <div class="card-head">
+          <div class="card-title">品牌陪跑顧問</div>
+          <div class="card-price">月費 NT$ 20,000↑ / 專案 NT$ 100,000↑</div>
+        </div>
+        <div class="card-desc">適合成長期品牌或新創團隊，我將擔任您的「外聘設計長」，確保產品迭代與品牌視覺始終在對的軌道上。</div>
+        <div class="card-detail">
+          <div class="card-detail-inner">
+            <ul class="detail-list">
+              <li>
+                <div class="dl-title">月度策略對焦會</div>
+                <div class="dl-desc">定期檢視設計表現，根據市場反饋即時微調視覺與產品策略。</div>
+              </li>
+              <li>
+                <div class="dl-title">UI/UX 持續優化建議</div>
+                <div class="dl-desc">針對 SaaS 產品或官網進行易用性健檢，提升用戶轉化率。</div>
+              </li>
+              <li>
+                <div class="dl-title">品牌一致性守門員</div>
+                <div class="dl-desc">審核所有對外視覺產出，確保設計不偏離品牌核心精神。</div>
+              </li>
+              <li>
+                <div class="dl-title">設計系統（Design System）維護</div>
+                <div class="dl-desc">為產品團隊維護元件庫，提升開發效率與視覺統一。</div>
+              </li>
+              <li>
+                <div class="dl-title">VIP 優先支援窗口</div>
+                <div class="dl-desc">享專屬溝通管道，緊急修改需求優先排程處理。</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="divider"></div>
+
+  <!-- Process -->
+  <section class="section section--tall">
+    <div class="section-label">Process — 合作流程</div>
+    <div class="process-steps">
+      <div class="step">
+        <h4>諮詢與報價</h4>
+        <p>了解需求，提供透明報價</p>
+      </div>
+      <div class="step">
+        <h4>對焦需求</h4>
+        <p>釐清目標與痛點，確認方向</p>
+      </div>
+      <div class="step">
+        <h4>設計執行</h4>
+        <p>提案、修正、精修到位</p>
+      </div>
+      <div class="step">
+        <h4>後續追蹤</h4>
+        <p>交付後持續支援與優化</p>
+      </div>
+    </div>
+  </section>
+  <div class="divider"></div>
+
+  <!-- About -->
+  <section class="section section--tall" id="about">
+    <div class="section-label">About — 關於我</div>
+    <div class="about">
+      <img class="avatar" src="images/image-3.jpg" alt="Focus Lab 設計師">
+      <div class="about-text">
+        <h3>聚焦設計 / Focus Lab</h3>
+        <p>台科大設計系畢業，4 年以上業界經驗。曾為電商、洗沐保養、軟體科技業、創業品牌制定品牌視覺策略；並參與 SaaS 產品設計與大廠專案，擅長從商業需求反推設計策略，讓視覺成為品牌成長的槓桿。</p>
+        <div class="skill-tags">
+          <span>品牌策略</span>
+          <span>行銷設計</span>
+          <span>印刷包裝</span>
+          <span>UI/UX</span>
+          <span>網頁設計</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="divider"></div>
+
+</div>
+<!-- Contact + Footer 脫離容器，全寬深色背景 -->
+<div class="contact-footer-bg">
+  <div class="wrap">
+    <section class="contact" id="contact">
+      <div class="section-label">Contact — 聯絡</div>
+      <p>有任何設計、品牌規劃需求或想法？隨時隨時聊聊！</p>
+      <div class="contact-links">
+        <a href="https://www.instagram.com/focus_labdesign/" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>Instagram 私訊</a>
+        <a href="https://lin.ee/Q9YvTlx" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 2.05.614 3.953 1.67 5.538L2 22l4.462-1.67A9.956 9.956 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm4.583 13.801c-.193.545-1.132 1.042-1.56 1.11-.428.066-.97.094-1.565-.098a14.29 14.29 0 01-1.416-.524c-2.49-1.073-4.116-3.59-4.24-3.756-.123-.166-1.005-1.337-1.005-2.55 0-1.213.636-1.812.861-2.058.226-.247.492-.308.656-.308.164 0 .329.002.473.008.152.007.356-.058.556.424.206.497.7 1.71.762 1.834.062.124.103.268.02.433-.082.165-.124.268-.247.412-.123.145-.26.323-.37.433-.124.124-.252.26-.109.51.144.248.64 1.056 1.373 1.71.944.843 1.74 1.104 1.987 1.228.247.124.391.103.535-.062.144-.165.617-.72.782-.967.165-.247.329-.206.556-.124.226.083 1.44.679 1.688.803.247.124.412.185.473.289.062.103.062.597-.13 1.142z"/></svg>Line 客服</a>
+      </div>
+    </section>
+    <footer class="footer">© 2026 Focus Lab / 聚焦設計</footer>
+  </div>
+</div>
+<script>
+function toggleCard(card){
+  const detail=card.querySelector('.card-detail');
+  const isOpen=card.classList.contains('open');
+  document.querySelectorAll('.card.open').forEach(c=>{
+    c.classList.remove('open');
+    c.querySelector('.card-detail').style.maxHeight='0';
+  });
+  if(!isOpen){
+    card.classList.add('open');
+    detail.style.maxHeight=detail.scrollHeight+'px';
+    setTimeout(()=>{detail.style.maxHeight=detail.scrollHeight+'px'},350);
+  }
+}
+// 手機版：點擊作品卡片切換遮罩
+document.querySelectorAll('.portfolio-item').forEach(item=>{
+  item.addEventListener('click',function(e){
+    if(window.innerWidth>480) return;
+    e.stopPropagation();
+    const wasActive=this.classList.contains('active');
+    document.querySelectorAll('.portfolio-item.active').forEach(i=>i.classList.remove('active'));
+    if(!wasActive) this.classList.add('active');
+  });
+});
+document.addEventListener('click',()=>{
+  document.querySelectorAll('.portfolio-item.active').forEach(i=>i.classList.remove('active'));
+});
+</script>
+</body>
+</html>
